@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GR Auto Moto Batna - قطع غيار الدراجات النارية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #c8102e;
+  --red-dark: #a00d24;
+  --navy: #0a1628;
+  --navy-light: #112040;
+  --navy-mid: #1a2f55;
+  --gold: #f0a500;
+  --white: #ffffff;
+  --gray: #8a9bb5;
+  --light: #f4f6fa;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Cairo', 'FreeSans', sans-serif;
+  background: var(--navy);
+  color: var(--white);
+  overflow-x: hidden;
+}
+
+/* ─── NAVBAR ─── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: rgba(10, 22, 40, 0.97);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(200,16,46,0.3);
+  padding: 0 5%;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.nav-logo-icon {
+  width: 44px; height: 44px;
+  background: var(--red);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  box-shadow: 0 0 16px rgba(200,16,46,0.5);
+}
+
+.nav-logo-text {
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--white);
+  line-height: 1.1;
+}
+
+.nav-logo-text span { color: var(--red); }
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: rgba(255,255,255,0.75);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  transition: color 0.2s;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; right: 0;
+  width: 0; height: 2px;
+  background: var(--red);
+  transition: width 0.3s;
+}
+
+.nav-links a:hover { color: var(--white); }
+.nav-links a:hover::after { width: 100%; }
+
+.nav-cta {
+  background: var(--red);
+  color: var(--white) !important;
+  padding: 8px 20px;
+  border-radius: 4px;
+  font-weight: 700 !important;
+  transition: background 0.2s !important;
+}
+.nav-cta:hover { background: var(--red-dark) !important; }
+.nav-cta::after { display: none !important; }
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 100px 5% 60px;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 80% at 20% 50%, rgba(200,16,46,0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 80% 30%, rgba(240,165,0,0.06) 0%, transparent 60%),
+    linear-gradient(135deg, #0a1628 0%, #112040 50%, #0a1628 100%);
+}
+
+/* Animated grid lines */
+.hero-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(200,16,46,0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200,16,46,0.08) 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: gridMove 20s linear infinite;
+}
+
+@keyframes gridMove {
+  from { background-position: 0 0; }
+  to   { background-position: 60px 60px; }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 650px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(200,16,46,0.15);
+  border: 1px solid rgba(200,16,46,0.4);
+  color: #ff6b7a;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 24px;
+  animation: fadeUp 0.6s ease both;
+}
+
+.hero-badge::before { content: '⚙'; }
+
+.hero-title {
+  font-size: clamp(36px, 6vw, 64px);
+  font-weight: 900;
+  line-height: 1.15;
+  margin-bottom: 20px;
+  animation: fadeUp 0.6s 0.1s ease both;
+}
+
+.hero-title .accent { color: var(--red); }
+.hero-title .gold { color: var(--gold); }
+
+.hero-sub {
+  font-size: 18px;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.8;
+  margin-bottom: 36px;
+  font-weight: 400;
+  animation: fadeUp 0.6s 0.2s ease both;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  animation: fadeUp 0.6s 0.3s ease both;
+}
+
+.btn-primary {
+  background: var(--red);
+  color: var(--white);
+  padding: 14px 32px;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.25s;
+  box-shadow: 0 8px 24px rgba(200,16,46,0.35);
+  font-family: 'Cairo', sans-serif;
+}
+
+.btn-primary:hover {
+  background: var(--red-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(200,16,46,0.45);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--white);
+  padding: 14px 32px;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 2px solid rgba(255,255,255,0.25);
+  transition: all 0.25s;
+  font-family: 'Cairo', sans-serif;
+}
+
+.btn-secondary:hover {
+  border-color: var(--white);
+  background: rgba(255,255,255,0.08);
+}
+
+.hero-stats {
+  display: flex;
+  gap: 40px;
+  margin-top: 52px;
+  animation: fadeUp 0.6s 0.4s ease both;
+}
+
+.stat { text-align: center; }
+.stat-number {
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--white);
+  line-height: 1;
+}
+.stat-number span { color: var(--red); }
+.stat-label {
+  font-size: 13px;
+  color: var(--gray);
+  margin-top: 4px;
+  font-weight: 600;
+}
+
+/* Hero deco */
+.hero-deco {
+  position: absolute;
+  left: 5%;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.06;
+}
+
+.hero-deco svg { width: 500px; height: 500px; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── SECTION COMMON ─── */
+section { padding: 90px 5%; }
+
+.section-header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.section-tag {
+  display: inline-block;
+  background: rgba(200,16,46,0.12);
+  color: var(--red);
+  border: 1px solid rgba(200,16,46,0.3);
+  padding: 4px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 14px;
+  letter-spacing: 1px;
+}
+
+.section-title {
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 900;
+  margin-bottom: 14px;
+}
+
+.section-sub {
+  font-size: 16px;
+  color: var(--gray);
+  max-width: 520px;
+  margin: 0 auto;
+  line-height: 1.8;
+}
+
+/* ─── FEATURES ─── */
+.features { background: var(--navy-light); }
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 24px;
+}
+
+.feature-card {
+  background: var(--navy-mid);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px;
+  padding: 32px 28px;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.feature-card::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 3px; height: 0;
+  background: var(--red);
+  transition: height 0.3s;
+}
+
+.feature-card:hover { transform: translateY(-6px); border-color: rgba(200,16,46,0.3); }
+.feature-card:hover::before { height: 100%; }
+
+.feature-icon {
+  font-size: 36px;
+  margin-bottom: 18px;
+  display: block;
+}
+
+.feature-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.feature-desc {
+  font-size: 14px;
+  color: var(--gray);
+  line-height: 1.8;
+}
+
+/* ─── CATALOG ─── */
+.catalog { background: var(--navy); }
+
+.filter-bar {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.filter-btn {
+  background: transparent;
+  border: 1.5px solid rgba(255,255,255,0.15);
+  color: var(--gray);
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'Cairo', sans-serif;
+}
+
+.filter-btn:hover, .filter-btn.active {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--white);
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.product-card {
+  background: var(--navy-light);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(200,16,46,0.4);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.product-img {
+  height: 200px;
+  background: var(--navy-mid);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 64px;
+  position: relative;
+  overflow: hidden;
+}
+
+.product-img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 60%, rgba(10,22,40,0.8));
+}
+
+.product-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--red);
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 10px;
+  z-index: 1;
+}
+
+.product-info { padding: 20px; }
+
+.product-cat {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--red);
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.product-name {
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.product-desc {
+  font-size: 13px;
+  color: var(--gray);
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+
+.product-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.product-price {
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--gold);
+}
+
+.product-price span {
+  font-size: 12px;
+  color: var(--gray);
+  font-weight: 400;
+}
+
+.product-btn {
+  background: var(--red);
+  color: var(--white);
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-family: 'Cairo', sans-serif;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.product-btn:hover { background: var(--red-dark); }
+
+/* ─── DELIVERY BANNER ─── */
+.delivery-banner {
+  background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%);
+  padding: 60px 5%;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.delivery-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.delivery-banner h2 {
+  font-size: 36px;
+  font-weight: 900;
+  margin-bottom: 12px;
+  position: relative;
+}
+
+.delivery-banner p {
+  font-size: 18px;
+  opacity: 0.9;
+  margin-bottom: 30px;
+  position: relative;
+}
+
+.delivery-items {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+  position: relative;
+}
+
+.delivery-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  background: rgba(255,255,255,0.15);
+  padding: 10px 24px;
+  border-radius: 30px;
+}
+
+/* ─── CONTACT ─── */
+.contact { background: var(--navy-light); }
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.contact-info h3 {
+  font-size: 28px;
+  font-weight: 900;
+  margin-bottom: 16px;
+}
+
+.contact-info p {
+  color: var(--gray);
+  line-height: 1.8;
+  margin-bottom: 32px;
+  font-size: 15px;
+}
+
+.contact-methods { display: flex; flex-direction: column; gap: 16px; }
+
+.contact-method {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--navy-mid);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 10px;
+  padding: 18px 20px;
+  text-decoration: none;
+  color: var(--white);
+  transition: all 0.25s;
+}
+
+.contact-method:hover {
+  border-color: var(--red);
+  transform: translateX(-4px);
+}
+
+.contact-method-icon {
+  width: 44px; height: 44px;
+  background: var(--red);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.contact-method-label {
+  font-size: 12px;
+  color: var(--gray);
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.contact-method-value {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* Contact Form */
+.contact-form {
+  background: var(--navy-mid);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 16px;
+  padding: 36px;
+}
+
+.contact-form h3 {
+  font-size: 22px;
+  font-weight: 900;
+  margin-bottom: 24px;
+}
+
+.form-group { margin-bottom: 20px; }
+
+.form-group label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gray);
+  margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  background: var(--navy);
+  border: 1.5px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: var(--white);
+  font-size: 15px;
+  font-family: 'Cairo', sans-serif;
+  transition: border-color 0.2s;
+  resize: vertical;
+  text-align: right;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--red);
+}
+
+.form-group select option { background: var(--navy); }
+
+.form-submit {
+  width: 100%;
+  background: var(--red);
+  color: var(--white);
+  border: none;
+  padding: 14px;
+  border-radius: 8px;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s;
+  font-family: 'Cairo', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.form-submit:hover {
+  background: var(--red-dark);
+  transform: translateY(-2px);
+}
+
+/* ─── FOOTER ─── */
+footer {
+  background: #060f1e;
+  border-top: 1px solid rgba(200,16,46,0.2);
+  padding: 48px 5% 24px;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 48px;
+  margin-bottom: 40px;
+}
+
+.footer-brand p {
+  color: var(--gray);
+  font-size: 14px;
+  line-height: 1.8;
+  margin-top: 14px;
+  max-width: 300px;
+}
+
+.footer-col h4 {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: var(--white);
+}
+
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 10px; }
+.footer-col ul li a {
+  color: var(--gray);
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.2s;
+}
+.footer-col ul li a:hover { color: var(--red); }
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.07);
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: var(--gray);
+}
+
+/* ─── WHATSAPP FLOAT ─── */
+.whatsapp-float {
+  position: fixed;
+  bottom: 28px;
+  left: 28px;
+  z-index: 999;
+  background: #25d366;
+  color: white;
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px;
+  text-decoration: none;
+  box-shadow: 0 6px 24px rgba(37,211,102,0.5);
+  transition: all 0.25s;
+  animation: pulse 2s infinite;
+}
+
+.whatsapp-float:hover { transform: scale(1.1); }
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 6px 24px rgba(37,211,102,0.5); }
+  50% { box-shadow: 0 6px 36px rgba(37,211,102,0.8); }
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hero { text-align: center; padding: 100px 5% 50px; }
+  .hero-stats { justify-content: center; gap: 24px; }
+  .hero-actions { justify-content: center; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr; gap: 28px; }
+  .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+  .delivery-items { gap: 12px; }
+}
+
+/* ─── SUCCESS MSG ─── */
+.success-msg {
+  display: none;
+  background: rgba(37,211,102,0.12);
+  border: 1px solid #25d366;
+  color: #25d366;
+  padding: 16px;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 600;
+  margin-top: 12px;
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">⚙</div>
+    <div class="nav-logo-text">GR <span>AUTO</span> MOTO<br><small style="font-size:11px;color:var(--gray);font-weight:400;">بتنة • الجزائر</small></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#catalog">المنتجات</a></li>
+    <li><a href="#features">خدماتنا</a></li>
+    <li><a href="#contact">التواصل</a></li>
+    <li><a href="tel:0796512812" class="nav-cta">📞 <span dir="ltr">0796 512 812</span></a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+
+  <!-- big gear deco -->
+  <div class="hero-deco">
+    <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M100 30 L110 10 L90 10 Z M100 170 L110 190 L90 190 Z M30 100 L10 110 L10 90 Z M170 100 L190 110 L190 90 Z" fill="white"/>
+      <circle cx="100" cy="100" r="60" stroke="white" stroke-width="8"/>
+      <circle cx="100" cy="100" r="30" stroke="white" stroke-width="6"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge">متجر متخصص في قطع الغيار</div>
+    <h1 class="hero-title">
+      <span class="accent">GR Auto Moto</span><br>
+      وجهتك الأولى<br>لقطع غيار<br>
+      <span class="gold">الدراجات النارية</span>
+    </h1>
+    <p class="hero-sub">
+      قطع غيار أصلية وبديلة عالية الجودة • بتنة<br>
+      توصيل لجميع ولايات الجزائر الـ 58
+    </p>
+    <div class="hero-actions">
+      <a href="#catalog" class="btn-primary">⚙ تصفح المنتجات</a>
+      <a href="#contact" class="btn-secondary">📩 اطلب الآن</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-number">58<span>+</span></div>
+        <div class="stat-label">ولاية توصيل</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">949<span>+</span></div>
+        <div class="stat-label">عميل</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">100<span>%</span></div>
+        <div class="stat-label">ضمان الجودة</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="section-header">
+    <div class="section-tag">لماذا نحن؟</div>
+    <h2 class="section-title">خدمات GR Auto Moto</h2>
+    <p class="section-sub">نقدم أفضل قطع الغيار مع خدمة موثوقة وتوصيل سريع</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <span class="feature-icon">🏆</span>
+      <div class="feature-title">جودة مضمونة</div>
+      <p class="feature-desc">جميع منتجاتنا أصلية أو بديلة عالية الجودة مع ضمان الرضا التام</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🚚</span>
+      <div class="feature-title">توصيل 58 ولاية</div>
+      <p class="feature-desc">نوصل لجميع ولايات الجزائر بسرعة وأمان مع تأمين الطلبيات</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">💰</span>
+      <div class="feature-title">أسعار تنافسية</div>
+      <p class="feature-desc">أفضل الأسعار في السوق مع إمكانية التفاوض والعروض الخاصة</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🔄</span>
+      <div class="feature-title">شراء وبيع وتبادل</div>
+      <p class="feature-desc">نقبل الشراء والبيع والتبادل لجميع قطع الغيار والدراجات</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">📞</span>
+      <div class="feature-title">دعم فوري</div>
+      <p class="feature-desc">فريقنا متاح للرد على استفساراتك وإرشادك لاختيار القطعة المناسبة</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">⚡</span>
+      <div class="feature-title">توفر فوري</div>
+      <p class="feature-desc">مخزون كبير من القطع المتوفرة للشحن الفوري في نفس اليوم</p>
+    </div>
+  </div>
+</section>
+
+<!-- CATALOG -->
+<section class="catalog" id="catalog">
+  <div class="section-header">
+    <div class="section-tag">كتالوج المنتجات</div>
+    <h2 class="section-title">منتجاتنا المتاحة</h2>
+    <p class="section-sub">تشكيلة واسعة من قطع الغيار والإكسسوارات</p>
+  </div>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterProducts('all', this)">الكل</button>
+    <button class="filter-btn" onclick="filterProducts('engine', this)">محركات</button>
+    <button class="filter-btn" onclick="filterProducts('body', this)">هياكل وكارينا</button>
+    <button class="filter-btn" onclick="filterProducts('wheel', this)">عجلات</button>
+    <button class="filter-btn" onclick="filterProducts('accessories', this)">إكسسوارات</button>
+  </div>
+
+  <div class="products-grid" id="productsGrid">
+
+    <div class="product-card" data-cat="engine">
+      <div class="product-img">
+        ⚙️
+        <div class="product-badge">متوفر</div>
+      </div>
+      <div class="product-info">
+        <div class="product-cat">محركات</div>
+        <div class="product-name">Moteur Cuxi 110cc Tnn</div>
+        <div class="product-desc">محرك Cuxi 110cc أصلي عالي الجودة متوافق مع عدة موديلات</div>
+        <div class="product-footer">
+          <div class="product-price">السعر عند الطلب</div>
+          <a href="tel:0796512812" class="product-btn">اطلب الآن</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="body">
+      <div class="product-img">
+        🏍️
+        <div class="product-badge">جديد</div>
+      </div>
+      <div class="product-info">
+        <div class="product-cat">هياكل وكارينا</div>
+        <div class="product-name">Kit Carénage Driver</div>
+        <div class="product-desc">طقم كارينا كامل متوافق مع دراجات Driver - ألوان متعددة</div>
+        <div class="product-footer">
+          <div class="product-price">السعر عند الطلب</div>
+          <a href="tel:0796512812" class="product-btn">اطلب الآن</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="body">
+      <div class="product-img">
+        🔧
+        <div class="product-badge">متوفر</div>
+      </div>
+      <div class="product-info">
+        <div class="product-cat">هياكل وكارينا</div>
+        <div class="product-name">Masque Avant Cuxi</div>
+        <div class="product-desc">كارينا أمامية لدراجات Cuxi - جودة ممتازة وتركيب سهل</div>
+        <div class="product-footer">
+          <div class="product-price">السعر عند الطلب</div>
+          <a href="tel:0796512812" class="product-btn">اطلب الآن</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="body">
+      <div class="product-img">
+        🛡️
+        <div class="product-badge">متوفر</div>
+      </div>
+      <div class="product-info">
+        <div class="product-cat">هياكل وكارينا</div>
+        <div class="product-name">Masque Avant Driver</div>
+        <div class="product-desc">كارينا أمامية لدراجات Driver - متينة وبألوان متعددة</div>
+        <div class="product-footer">
+          <div class="product-price">السعر عند الطلب</div>
+          <a href="tel:0796512812" class="product-btn">اطلب الآن</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="engine">
+      <div class="product-img">
+        🔩
+        <div class="product-badge">متوفر</div>
+      </div>
+      <div class="product-info">
+        <div class="product-cat">محركات</div>
+        <div class="product-name">Moteur Gy6 150cc</div>
+        <div class="product-desc">محرك Gy6 150cc قوي ومتوافق مع طيف واسع من الدراجات</div>
+        <div class="product-footer">
+          <div class="product-price">السعر عند الطلب</div>
+          <a href="tel:0796512812" class="product-btn">اطلب الآن</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- DELIVERY BANNER -->
+<div class="delivery-banner">
+  <h2>🚚 توصيل لكل الجزائر</h2>
+  <p>نوصل طلبيتك لـ 58 ولاية بأمان وسرعة</p>
+  <div class="delivery-items">
+    <div class="delivery-item">📦 تغليف محكم</div>
+    <div class="delivery-item">⚡ شحن سريع</div>
+    <div class="delivery-item">🔒 ضمان الوصول</div>
+    <div class="delivery-item">💳 دفع عند الاستلام</div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-header">
+    <div class="section-tag">تواصل معنا</div>
+    <h2 class="section-title">اطلب منتجك الآن</h2>
+    <p class="section-sub">تواصل معنا عبر أي وسيلة وسنرد عليك في أقرب وقت</p>
+  </div>
+
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>نحن هنا لمساعدتك</h3>
+      <p>هل تبحث عن قطعة غيار معينة؟ تواصل معنا وسنجدها لك. نخدم عملاءنا في كل أنحاء الجزائر مع ضمان الجودة والسعر العادل.</p>
+
+      <div class="contact-methods">
+        <a href="tel:0796512812" class="contact-method">
+          <div class="contact-method-icon">📞</div>
+          <div>
+            <div class="contact-method-label">اتصل بنا مباشرة</div>
+            <div class="contact-method-value" dir="ltr">0796 512 812</div>
+          </div>
+        </a>
+        <a href="https://wa.me/213796512812" class="contact-method" target="_blank">
+          <div class="contact-method-icon">💬</div>
+          <div>
+            <div class="contact-method-label">واتساب</div>
+            <div class="contact-method-value" dir="ltr">0796 512 812</div>
+          </div>
+        </a>
+        <a href="https://www.facebook.com/share/1EPXVkKnfP/" class="contact-method" target="_blank">
+          <div class="contact-method-icon">📘</div>
+          <div>
+            <div class="contact-method-label">صفحة فيسبوك</div>
+            <div class="contact-method-value">Gr Auto Moto Batna</div>
+          </div>
+        </a>
+        <div class="contact-method">
+          <div class="contact-method-icon">📍</div>
+          <div>
+            <div class="contact-method-label">موقعنا</div>
+            <div class="contact-method-value">بتنة، الجزائر</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <h3>📩 أرسل طلبك</h3>
+      <div class="form-group">
+        <label>الاسم الكامل</label>
+        <input type="text" id="name" placeholder="اسمك الكامل">
+      </div>
+      <div class="form-group">
+        <label>رقم الهاتف</label>
+        <input type="tel" id="phone" placeholder="0X XX XX XX XX">
+      </div>
+      <div class="form-group">
+        <label>الولاية</label>
+        <select id="wilaya">
+          <option value="">اختر ولايتك</option>
+          <option>أدرار</option><option>الشلف</option><option>الأغواط</option>
+          <option>أم البواقي</option><option>باتنة</option><option>بجاية</option>
+          <option>بسكرة</option><option>بشار</option><option>البليدة</option>
+          <option>البويرة</option><option>تمنراست</option><option>تبسة</option>
+          <option>تلمسان</option><option>تيارت</option><option>تيزي وزو</option>
+          <option>الجزائر</option><option>الجلفة</option><option>جيجل</option>
+          <option>سطيف</option><option>سعيدة</option><option>سكيكدة</option>
+          <option>سيدي بلعباس</option><option>عنابة</option><option>قالمة</option>
+          <option>قسنطينة</option><option>المدية</option><option>مستغانم</option>
+          <option>المسيلة</option><option>معسكر</option><option>ورقلة</option>
+          <option>وهران</option><option>البيض</option><option>إليزي</option>
+          <option>برج بوعريريج</option><option>بومرداس</option><option>الطارف</option>
+          <option>تندوف</option><option>تيسمسيلت</option><option>الوادي</option>
+          <option>خنشلة</option><option>سوق أهراس</option><option>تيبازة</option>
+          <option>ميلة</option><option>عين الدفلى</option><option>النعامة</option>
+          <option>عين تموشنت</option><option>غرداية</option><option>غليزان</option>
+          <option>تيميمون</option><option>برج باجي مختار</option><option>أولاد جلال</option>
+          <option>بني عباس</option><option>عين صالح</option><option>عين قزام</option>
+          <option>تقرت</option><option>جانت</option><option>المغير</option><option>المنيعة</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>القطعة المطلوبة</label>
+        <textarea id="message" rows="3" placeholder="اذكر اسم القطعة وموديل الدراجة..."></textarea>
+      </div>
+      <button class="form-submit" onclick="sendOrder()">
+        📩 إرسال الطلب
+      </button>
+      <div class="success-msg" id="successMsg">
+        ✅ تم إرسال طلبك! سنتصل بك قريباً على رقم هاتفك.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:4px;">
+        <div style="width:40px;height:40px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;">⚙</div>
+        <div style="font-size:20px;font-weight:900;">GR <span style="color:var(--red);">AUTO</span> MOTO</div>
+      </div>
+      <p>متجر متخصص في قطع غيار الدراجات النارية بالجزائر. جودة مضمونة وأسعار تنافسية مع توصيل لكل الولايات.</p>
+    </div>
+    <div class="footer-col">
+      <h4>روابط سريعة</h4>
+      <ul>
+        <li><a href="#catalog">المنتجات</a></li>
+        <li><a href="#features">خدماتنا</a></li>
+        <li><a href="#contact">التواصل</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>تواصل</h4>
+      <ul>
+        <li><a href="tel:0796512812">📞 0796 512 812</a></li>
+        <li><a href="https://wa.me/213796512812">💬 واتساب</a></li>
+        <li><a href="#">📘 فيسبوك</a></li>
+        <li><a href="#">📍 بتنة، الجزائر</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2025 GR Auto Moto Batna — جميع الحقوق محفوظة</div>
+    <div>🔧 قطع غيار • توصيل 58 ولاية</div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/213796512812" class="whatsapp-float" target="_blank" title="تواصل عبر واتساب">💬</a>
+
+<script>
+function filterProducts(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.product-card').forEach(card => {
+    if (cat === 'all' || card.dataset.cat === cat) {
+      card.style.display = '';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+
+function sendOrder() {
+  const name = document.getElementById('name').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const wilaya = document.getElementById('wilaya').value;
+  const message = document.getElementById('message').value.trim();
+
+  if (!name || !phone || !wilaya || !message) {
+    alert('يرجى ملء جميع الحقول');
+    return;
+  }
+
+  // Build WhatsApp message
+  const text = encodeURIComponent(
+    `🛒 طلب جديد من الموقع\n\n👤 الاسم: ${name}\n📞 الهاتف: ${phone}\n📍 الولاية: ${wilaya}\n🔧 الطلب: ${message}`
+  );
+
+  window.open(`https://wa.me/213796512812?text=${text}`, '_blank');
+
+  document.getElementById('successMsg').style.display = 'block';
+  document.getElementById('name').value = '';
+  document.getElementById('phone').value = '';
+  document.getElementById('wilaya').value = '';
+  document.getElementById('message').value = '';
+}
+
+// Animate on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.feature-card, .product-card, .contact-method').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(30px)';
+  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
